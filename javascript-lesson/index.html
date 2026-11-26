@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+</body>
+<script>
+
+  let add7 = a => a + 7;
+
+  /* console.log(add7(10)); */
+
+  function multiply(a,b){
+    return a * b;
+  }
+  /*  console.log(multiply(2,3));  */
+
+
+/*
+
+  let capitalize = (a) => {
+
+    if(typeof a == "string" && a.length > 0){
+
+
+    return a.toLowerCase()
+    .split("")
+    .with(0, a[0].toUpperCase())
+    .join("");
+
+
+    } else{
+      return ""
+    }
+    
+  }
+
+  console.log(capitalize("my Name is FUNSHO"));
+
+  */
+  
+/*
+  let lastLetter = (word) => {
+     if(typeof word == "string" && word.length > 0) {
+      return word.split("")[word.length -1].toUpperCase();
+     }
+  }
+
+console.log(lastLetter("funshkjhgtyuhgffvd jkloohfdf"));
+
+*/
+
+
+let gameStarted = () => {
+
+  let player1 = prompt("Player 1: choose either rock paper or scissors", "")?.trim().toLowerCase();
+
+  alert(`player1 chose ${player1}`);
+
+  let player2 = prompt("Player2: choose either rock paper or scissors", "")?.trim().toLowerCase();
+  alert(`player2 chose ${player2}`)
+
+  if(player1 === player2){
+    alert("It is a draw");
+  } else if(
+    (player1 === "rock" && player2 === "scissors") || 
+    (player1 === "paper" && player2 === "rock") || 
+    (player1 === "scissors" && player2 === "paper")
+  ){
+
+    alert("Player1 is the winner");
+
+  } else if(
+    (player2 === "rock" && player1 === "scissors") || 
+    (player2 === "paper" && player1 === "rock") || 
+    (player2 === "scissors" && player1 === "paper")) {
+    alert("player2 is the winner");
+
+  } else {
+    alert("Invalid input");
+  }
+ 
+} 
+
+gameStarted();
+
+
+
+
+
+
+
+
+</script>
+</html>
