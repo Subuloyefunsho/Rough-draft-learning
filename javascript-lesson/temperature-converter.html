@@ -16,6 +16,19 @@
     let convertedTemperature = "";
     let convertedUnit = "";
 
+    let getNewTemperature = () => {
+        if(temperatureUnitLowercase !== "c" && temperatureUnitLowercase !== "f"){
+            alert("Enter either c or f");
+        }else if(temperatureUnitLowercase == "c"){
+        convertedTemperature = (inputTemperatureInt * (9 / 5)) + 32;
+        convertedUnit = "°F";
+        }else if(temperatureUnitLowercase == "f") {
+            convertedTemperature = (inputTemperatureInt - 32) * (5/9);
+            convertedUnit = "°C"
+        }
+    }
+    getNewTemperature();
+
     
 
 
