@@ -29,7 +29,31 @@
     }
     getNewTemperature();
 
-    
+    let weather = "";
+
+    let getWeather = () =>{
+        if(convertedUnit == "°C"){
+            if(convertedTemperature < 15){
+                weather = "cold";
+            } else if(convertedTemperature >= 15 && convertedTemperature <= 27){
+                weather = "warm";
+            } else{
+                weather = "hot";
+            }
+        } else if(convertedUnit = "°F"){
+            if(convertedTemperature < 59){
+                weather = "cold";
+            }else if(convertedTemperature >=59 && convertedTemperature <= 81){
+                weather = "warm";
+            }else{
+                weather = "hot";
+            }
+        }
+    }
+    getWeather();
+
+    let weatherReport = `The temperature ${convertedTemperature}${convertedUnit}. Today is ${weather}.`
+    console.log(weatherReport);
 
 
 </script>
