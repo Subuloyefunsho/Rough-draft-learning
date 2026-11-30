@@ -11,26 +11,38 @@
 
 <Script>
 
-    let nameOfStudent = prompt("What is the student name", "").toLowerCase();
+    let nameOfStudent = prompt("What is the student name", "").toUpperCase();
     let scoreOfStudent = parseInt(prompt("What is the student score", ""));
-    let scoreGrade = ""
-    let scoreRemark = `${nameOfStudent} scored ${scoreOfStudent}: ${scoreGrade}. Good Job!`;
-    
-    let getGrade = (name, score) => {
-        if(90 <= scoreOfStudent <= 100){
-            if(scoreOfStudent >= 95 && nameOfStudent.trim() !== ""){
-                scoreGrade = "A+";
-            } else{
-                scoreGrade = "A";
-            }
-            return scoreRemark;
-        } else if(80 <=scoreOfStudent <=89){
-            scoreGrade = "B";
-            return scoreRemark;
-        }
-    }
 
-    getGrade(nameOfStudent, scoreOfStudent);
+    let getGrade = (name, score) => {
+        let scoreGrade = "";
+        let gradeAttribute = "";
+        if(0 < scoreOfStudent > 100){
+            return "Invalid Score";
+        } else if(scoreOfStudent >= 90 && scoreOfStudent <= 100){
+                if(scoreOfStudent >= 95 && nameOfStudent.trim() !== ""){
+                    scoreGrade = "A+";
+                } else{
+                    scoreGrade = "A";
+                    gradeAttribute = "Excellent job!"
+                }
+        } else if(scoreOfStudent >= 80 && scoreOfStudent <= 89){
+            scoreGrade = "B";
+            gradeAttribute = "Good job!";
+        } else if(scoreOfStudent >= 70 && scoreOfStudent <= 79){
+            scoreGrade = "C";
+            gradeAttribute = "Fair job. Can do better";
+        } else if(scoreOfStudent >= 60 && scoreGrade <= 69){
+            scoreGrade = "D";
+            gradeAttribute = "Pass. Study harder";
+        } else{
+            scoreGrade = "F";
+            gradeAttribute = "Keep practicing";
+        }
+        return `${nameOfStudent} scored ${scoreOfStudent}: ${scoreGrade}. ${gradeAttribute}`;
+    }
+    
+    let scoreRemark = getGrade(nameOfStudent, scoreOfStudent);
     console.log(scoreRemark);
 </Script>
 </html>
