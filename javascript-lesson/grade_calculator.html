@@ -10,6 +10,27 @@
 </body>
 
 <Script>
+
+    let nameOfStudent = prompt("What is the student name", "").toLowerCase();
+    let scoreOfStudent = parseInt(prompt("What is the student score", ""));
+    let scoreGrade = ""
+    let scoreRemark = `${nameOfStudent} scored ${scoreOfStudent}: ${scoreGrade}. Good Job!`;
     
+    let getGrade = (name, score) => {
+        if(90 <= scoreOfStudent <= 100){
+            if(scoreOfStudent >= 95 && nameOfStudent.trim() !== ""){
+                scoreGrade = "A+";
+            } else{
+                scoreGrade = "A";
+            }
+            return scoreRemark;
+        } else if(80 <=scoreOfStudent <=89){
+            scoreGrade = "B";
+            return scoreRemark;
+        }
+    }
+
+    getGrade(nameOfStudent, scoreOfStudent);
+    console.log(scoreRemark);
 </Script>
 </html>
