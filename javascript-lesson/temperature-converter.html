@@ -12,13 +12,16 @@
     let inputTemperature = prompt("What is the temperature", "");
     let inputTemperatureInt = parseFloat(inputTemperature);
     let temperatureUnit = prompt("What is the temperature unit?", "");
-    let temperatureUnitLowercase = temperatureUnit.toLowerCase();
+    let temperatureUnitLowercase = temperatureUnit.trim().toLowerCase();
     let convertedTemperature = "";
     let convertedUnit = "";
 
     let getNewTemperature = () => {
-        if(temperatureUnitLowercase !== "c" && temperatureUnitLowercase !== "f"){
-            alert("Enter either c or f");
+        if((temperatureUnitLowercase !== "c" && temperatureUnitLowercase !== "f") || 
+        temperatureUnitLowercase !== typeof String || 
+        inputTemperatureInt !== typeof Number
+        ){
+            alert("Invalid input: Enter either c or f, or enter a number");
         }else if(temperatureUnitLowercase == "c"){
         convertedTemperature = (inputTemperatureInt * (9 / 5)) + 32;
         convertedUnit = "°F";
