@@ -16,7 +16,22 @@
 
     let getGrade = (name, score) => {
         let scoreGrade = "";
-        let gradeAttribute = "";
+        let getGradeAttribute = () =>{
+            switch(scoreGrade){
+                case "A":
+                case "A+":
+                    return "Excellent job!";
+                break;
+                case "B": return "Good Job";
+                break;
+                case "C": return "Fair job. Can do better";
+                break;
+                case "D": return "Pass. Study harder";
+                break;
+                case "F": return "Keep practicing";
+                break;
+            }
+        }
         if(0 < scoreOfStudent > 100){
             return "Invalid Score";
         } else if(scoreOfStudent >= 90 && scoreOfStudent <= 100){
@@ -24,22 +39,17 @@
                     scoreGrade = "A+";
                 } else{
                     scoreGrade = "A";
-                    gradeAttribute = "Excellent job!"
                 }
         } else if(scoreOfStudent >= 80 && scoreOfStudent <= 89){
             scoreGrade = "B";
-            gradeAttribute = "Good job!";
         } else if(scoreOfStudent >= 70 && scoreOfStudent <= 79){
             scoreGrade = "C";
-            gradeAttribute = "Fair job. Can do better";
         } else if(scoreOfStudent >= 60 && scoreGrade <= 69){
             scoreGrade = "D";
-            gradeAttribute = "Pass. Study harder";
         } else{
             scoreGrade = "F";
-            gradeAttribute = "Keep practicing";
         }
-        return `${nameOfStudent} scored ${scoreOfStudent}: ${scoreGrade}. ${gradeAttribute}`;
+        return `${nameOfStudent} scored ${scoreOfStudent}: ${scoreGrade}. ${getGradeAttribute()}`;
     }
     
     let scoreRemark = getGrade(nameOfStudent, scoreOfStudent);
