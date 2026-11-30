@@ -17,9 +17,11 @@
     let convertedUnit = "";
 
     let getNewTemperature = () => {
-        if((temperatureUnitLowercase !== "c" && temperatureUnitLowercase !== "f") || 
-        temperatureUnitLowercase !== typeof String || 
-        inputTemperatureInt !== typeof Number
+        if(
+            inputTemperature === null || 
+            inputTemperature.trim() === "" || 
+            Number.isNaN(Number(inputTemperature)) ||
+            (temperatureUnitLowercase !== "c" && temperatureUnitLowercase !== "f")
         ){
             alert("Invalid input: Enter either c or f, or enter a number");
         }else if(temperatureUnitLowercase == "c"){
