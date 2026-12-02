@@ -30,6 +30,8 @@
 
     */
 
+    /* push numbers to an array and calculate the sum of the numbers
+
     let sumInput = () => {
 
       let arr = [];
@@ -48,6 +50,26 @@
     }
 
     console.log(sumInput());
+
+    */
+
+    let word = prompt("Write a word with dash", "");
+    wordArr = word.split("-");
+    console.log(wordArr);
+    let camelize = () =>{ 
+        let camelizedWord = wordArr[0];
+        for(i = 1; i <= wordArr.length-1; i++){
+        let separateWord = wordArr[i].split("");
+        let firstLetterCapitalized = separateWord.shift().toUpperCase();
+        let capitalizedOtherWord = separateWord.slice(0);
+        capitalizedOtherWord.unshift(`${firstLetterCapitalized}`);
+        let newOtherWord = capitalizedOtherWord.join("");
+        camelizedWord += newOtherWord;
+
+        }
+        return camelizedWord;
+    }
+    console.log(camelize());
     
 
 </script>
